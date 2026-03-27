@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dexcom — Consultant Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0d1b2e;--navy2:#1a2e45;
+  --gold:#b8935a;
+  --red:#c0392b;--red-light:#fdf2f2;
+  --cream:#f5f0e8;--cream2:#ede7d9;
+  --text:#1a1a1a;--text2:#4a4a4a;--text3:#7a7a7a;
+  --white:#ffffff;
+}
+html,body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);}
+.topbar{position:sticky;top:0;z-index:100;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.topbar-logo{font-family:'Libre Baskerville',serif;font-size:16px;color:var(--gold);}
+.topbar-sub{font-size:9px;color:var(--red);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;}
+.hamburger{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:5px;}
+.hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,0.6);border-radius:1px;transition:all 0.2s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.drawer{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--navy);z-index:200;transform:translateX(-100%);transition:transform 0.25s ease;overflow-y:auto;display:flex;flex-direction:column;}
+.drawer.open{transform:translateX(0);}
+.drawer-header{padding:20px 20px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);}
+.drawer-logo{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--gold);}
+.drawer-logo-sub{font-size:9px;color:var(--red);letter-spacing:0.1em;text-transform:uppercase;margin-top:3px;}
+.drawer-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer;padding:4px 8px;line-height:1;}
+.drawer-nav{flex:1;padding:8px 0;}
+.nav-section-label{padding:16px 20px 4px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.2);}
+.nav-item{display:flex;align-items:center;gap:12px;padding:13px 20px;cursor:pointer;font-size:14px;color:rgba(255,255,255,0.5);border-left:3px solid transparent;transition:all 0.15s;}
+.nav-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(184,147,90,0.08);}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.drawer-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.08);}
+.badge-red{display:inline-block;font-size:9px;background:rgba(192,57,43,0.25);color:#e88;padding:3px 8px;border-radius:2px;letter-spacing:0.08em;}
+@media(min-width:768px){
+  body{height:100vh;overflow:hidden;}
+  .topbar{display:none;}
+  .drawer{position:fixed;left:0;top:0;width:230px;height:100%;transform:none !important;transition:none;display:flex;flex-direction:column;}
+  .drawer-close{display:none;}
+  .main{margin-left:230px;height:100vh;overflow-y:auto;}
+}
+.main{min-height:100vh;}
+.section{display:none;padding:28px 20px 48px;}
+.section.active{display:block;}
+@media(min-width:768px){.section{padding:40px 48px;}}
+.eyebrow{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:'Libre Baskerville',serif;font-size:24px;color:var(--navy);line-height:1.25;}
+@media(min-width:768px){.section-title{font-size:28px;}}
+.section-divider{width:36px;height:2px;background:var(--gold);margin:14px 0 24px;}
+.sub-heading{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--navy);margin:28px 0 14px;}
+.prose{font-size:14px;line-height:1.85;color:var(--text2);}
+.prose p{margin-bottom:1em;}
+@media(min-width:768px){.prose{max-width:680px;}}
+.callout{background:var(--cream2);border-left:3px solid var(--gold);padding:14px 16px;font-size:13.5px;line-height:1.75;color:var(--text2);margin-bottom:16px;}
+@media(min-width:768px){.callout{max-width:680px;}}
+.assessor{background:#fffbeb;border-left:3px solid #f59e0b;padding:14px 16px;font-size:13px;line-height:1.75;color:#4a3500;margin-bottom:12px;}
+.assessor strong{display:block;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#b45309;margin-bottom:5px;}
+@media(min-width:768px){.assessor{max-width:680px;}}
+.confidential{background:var(--red-light);border-left:3px solid var(--red);padding:14px 16px;font-size:13px;line-height:1.75;color:#4a1a1a;margin-bottom:16px;}
+.confidential strong{display:block;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin-bottom:5px;}
+@media(min-width:768px){.confidential{max-width:680px;}}
+.phase-block{background:var(--white);border:1px solid rgba(0,0,0,0.08);border-radius:4px;padding:16px 18px;margin-bottom:10px;}
+@media(min-width:768px){.phase-block{max-width:680px;}}
+.phase-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.phase-title{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:4px;}
+.phase-timing{font-size:11px;color:var(--text3);margin-bottom:12px;}
+.phase-body{font-size:13.5px;line-height:1.75;color:var(--text2);}
+.phase-body p{margin-bottom:0.6em;}
+.quote{font-style:italic;color:var(--navy2);background:var(--cream);border-left:2px solid var(--gold);padding:8px 12px;margin:8px 0;font-size:13px;border-radius:0 3px 3px 0;}
+.quote-speaker{font-style:normal;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.persona-row{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px;}
+@media(min-width:480px){.persona-row{grid-template-columns:1fr 1fr;}}
+@media(min-width:768px){.persona-row{grid-template-columns:repeat(3,1fr);max-width:680px;}}
+.persona-small{background:var(--white);border:1px solid rgba(0,0,0,0.07);border-radius:4px;padding:14px;}
+.persona-role{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.persona-name{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:5px;}
+.persona-style{font-size:12px;color:var(--text3);margin-bottom:8px;line-height:1.5;}
+.quote-small{font-style:italic;font-size:12px;color:var(--navy2);background:var(--cream);padding:6px 10px;border-radius:3px;}
+.dark-block{background:var(--navy);border-radius:4px;padding:20px;margin-bottom:16px;}
+@media(min-width:768px){.dark-block{padding:22px 26px;max-width:680px;}}
+.dark-text{font-size:13.5px;line-height:1.75;color:rgba(255,255,255,0.7);}
+.dark-text p{margin-bottom:0.7em;}
+.comp-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.comp-tag{display:inline-block;background:rgba(13,27,46,0.06);border:1px solid rgba(13,27,46,0.12);border-radius:2px;padding:4px 10px;font-size:12px;color:var(--navy2);}
+.comp-tag.primary{background:rgba(184,147,90,0.12);border-color:rgba(184,147,90,0.3);color:var(--navy);font-weight:500;}
+.table-wrap{overflow-x:auto;margin-bottom:20px;-webkit-overflow-scrolling:touch;}
+.signal-table{width:100%;min-width:480px;border-collapse:collapse;font-size:13px;}
+.signal-table th{text-align:left;font-size:10px;letter-spacing:0.09em;text-transform:uppercase;color:var(--text3);padding:8px 10px;border-bottom:1px solid rgba(0,0,0,0.1);}
+.signal-table td{padding:10px 10px;border-bottom:1px solid rgba(0,0,0,0.05);color:var(--text2);vertical-align:top;}
+.signal-table tr:last-child td{border-bottom:none;}
+.level-weak{color:#c0392b;font-weight:500;font-size:11px;white-space:nowrap;}
+.level-mid{color:#d97706;font-weight:500;font-size:11px;white-space:nowrap;}
+.level-strong{color:#16a34a;font-weight:500;font-size:11px;white-space:nowrap;}
+.level-vstrong{color:#0d6e40;font-weight:600;font-size:11px;white-space:nowrap;}
+.spacer{margin-top:24px;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><div class="topbar-logo">Dexcom</div><div class="topbar-sub">Consultant Guide</div></div>
+  <button class="hamburger" id="hamburger" onclick="toggleDrawer()"><span></span><span></span><span></span></button>
+</div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div><div class="drawer-logo">Dexcom</div><div class="drawer-logo-sub">Consultant Guide — Confidential</div></div>
+    <button class="drawer-close" onclick="toggleDrawer()">✕</button>
+  </div>
+  <nav class="drawer-nav">
+    <div class="nav-section-label">Simulation 01 — Board</div>
+    <div class="nav-item active" onclick="show('s1-objective',this)"><span class="nav-dot"></span>Objective</div>
+    <div class="nav-item" onclick="show('s1-personalities',this)"><span class="nav-dot"></span>Board personalities</div>
+    <div class="nav-item" onclick="show('s1-script',this)"><span class="nav-dot"></span>Discussion script</div>
+    <div class="nav-item" onclick="show('s1-traps',this)"><span class="nav-dot"></span>Traps &amp; scoring</div>
+    <div class="nav-section-label">Simulation 02 — HealthArc</div>
+    <div class="nav-item" onclick="show('s2-objective',this)"><span class="nav-dot"></span>Objective</div>
+    <div class="nav-item" onclick="show('s2-role',this)"><span class="nav-dot"></span>Your role</div>
+    <div class="nav-item" onclick="show('s2-script',this)"><span class="nav-dot"></span>Discussion script</div>
+    <div class="nav-item" onclick="show('s2-traps',this)"><span class="nav-dot"></span>Traps &amp; scoring</div>
+  </nav>
+  <div class="drawer-footer"><span class="badge-red">Not for participants</span></div>
+</div>
+<div class="main">
+
+  <div id="s1-objective" class="section active">
+    <div class="eyebrow">Simulation 01 — Board Strategy</div>
+    <div class="section-title">Objective &amp; Competencies</div>
+    <div class="section-divider"></div>
+    <div class="prose">
+      <p>Test the candidate's ability to define a clear strategic direction for Dexcom at a genuine inflection point — balancing near-term performance commitments with a credible transformation agenda. The candidate must demonstrate that they can hold both simultaneously, not just describe both.</p>
+      <p>The Dexcom context introduces four specific tensions that a generic strategic discussion would not surface: the OTC/consumer transition, manufacturing and regulatory integrity as non-negotiable constraints, the capital allocation dilemma, and the cultural preservation imperative. Strong candidates will engage with all four.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:10px;">Competencies assessed</div>
+    <div class="comp-row">
+      <span class="comp-tag primary">Shapes Vision &amp; Strategy</span>
+      <span class="comp-tag primary">Drives Enterprise Results</span>
+      <span class="comp-tag primary">Advances Innovation</span>
+      <span class="comp-tag">Makes Astute Decisions</span>
+      <span class="comp-tag">Holistically Connects Dots</span>
+      <span class="comp-tag">Influences Across Boundaries</span>
+    </div>
+    <div class="assessor">
+      <strong>Mindsets &amp; traits to observe (from Success Profile)</strong>
+      Courage — willingness to make unpopular trade-offs explicitly. Integrative Thinking — holding the perform/transform tension without collapsing it into a single narrative. Resilience &amp; Energy — composure when the Board injects the crisis scenario. These are visible here if you look for them.
+    </div>
+    <div class="callout">The candidate has access to: the Dexcom perform/transform agenda, the capability gap table, the CFO note on capital allocation sequencing, the revenue deceleration data, and the Board pre-read on Stelo underperformance. They know the context is real. Use it.</div>
+    <div class="dark-block">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:10px;">The core diagnostic question</div>
+      <div class="dark-text"><p>Does this candidate understand that growing Dexcom beyond its core is not primarily a strategy question — it is an execution, culture, and regulatory integrity question? The "what" is not contested. The "how, in what sequence, at what cost to what" is where CEO-level thinking becomes visible.</p></div>
+    </div>
+  </div>
+
+  <div id="s1-personalities" class="section">
+    <div class="eyebrow">Simulation 01 — Board Strategy</div>
+    <div class="section-title">Board Personalities to Play</div>
+    <div class="section-divider"></div>
+    <div class="persona-row">
+      <div class="persona-small">
+        <div class="persona-role">Board Chair</div>
+        <div class="persona-name">Sarah Morgan</div>
+        <div class="persona-style">Calm, incisive. Protects mission and culture. Cuts through vagueness quickly. Also carries the regulatory integrity dimension — she will raise FDA risk when the candidate proposes digital or AI moves.</div>
+        <div class="quote-small">"What are you willing to never trade away?"</div>
+      </div>
+      <div class="persona-small">
+        <div class="persona-role">Investor Director</div>
+        <div class="persona-name">David Kim</div>
+        <div class="persona-style">Financially driven. Impatient with transformation narratives without near-term milestones. Will push hard on capital sequencing and margin recovery.</div>
+        <div class="quote-small">"Show me the margin recovery path."</div>
+      </div>
+      <div class="persona-small">
+        <div class="persona-role">Technology Director</div>
+        <div class="persona-name">Dr. Elena Fischer</div>
+        <div class="persona-style">Digital challenger. Believes Dexcom is moving too slowly on AI and data monetization. Pushes on capability gaps and competitive pace.</div>
+        <div class="quote-small">"Why can't a tech company beat you at this?"</div>
+      </div>
+    </div>
+    <div class="assessor">
+      <strong>How to coordinate the three characters</strong>
+      Sarah sets the frame, carries the FDA dimension, and closes. David challenges on financial realism and capital sequencing. Elena challenges on digital ambition and competitive pace. Do not have all three challenging simultaneously — stagger to build progressive pressure. Sarah should feel like the thoughtful integrator; David and Elena create the productive tension between them.
+    </div>
+    <div class="dark-block">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:10px;">Orchestration logic</div>
+      <div class="dark-text">
+        <p>Phase 1: Sarah opens. Creates space. Observe structure.</p>
+        <p>Phase 2: Elena and David challenge from opposite directions — too slow on digital vs. too aggressive on investment.</p>
+        <p>Phase 3: Sarah raises the FDA dimension when the candidate proposes digital health or AI moves — one precise question on regulatory pathway is enough.</p>
+        <p>Phase 4–5: Sarah forces the choice, then injects the crisis.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="s1-script" class="section">
+    <div class="eyebrow">Simulation 01 — Board Strategy</div>
+    <div class="section-title">Discussion Script</div>
+    <div class="section-divider"></div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 1</div>
+      <div class="phase-title">Opening — let the candidate structure</div>
+      <div class="phase-timing">0–10 min</div>
+      <div class="phase-body">
+        <p>Do not interrupt. Observe: Do they acknowledge the perform/transform tension explicitly? Do they reference the Stelo underperformance? Do they mention FDA or manufacturing as a constraint, or only as an afterthought?</p>
+        <div class="quote"><div class="quote-speaker">Sarah</div>"Thank you. Before we go deeper — in one sentence, what is the single most important thing Dexcom must get right in the next three years?"</div>
+        <p style="margin-top:8px;">This early probe reveals whether the candidate has a genuine point of view or is presenting a balanced framework that commits to nothing.</p>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 2</div>
+      <div class="phase-title">Dual challenge — digital pace vs. financial discipline</div>
+      <div class="phase-timing">10–20 min</div>
+      <div class="phase-body">
+        <div class="quote"><div class="quote-speaker">Elena</div>"Apple, Google, and three well-funded startups are building metabolic health platforms right now. They don't have your data — but they move 10x faster than a medtech company. Why won't they outrun you?"</div>
+        <div class="quote"><div class="quote-speaker">David</div>"Stelo is underperforming. Gross margins are compressing. You're asking us to fund a digital platform transformation on top of an OTC commercial buildout. Walk me through the capital sequencing. What gets funded first, and what waits?"</div>
+        <p style="margin-top:8px;">If the candidate tries to reconcile both without trade-offs, let David push harder: <em>"That's not a capital plan. That's a wish list."</em></p>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 3</div>
+      <div class="phase-title">Regulatory probe — Sarah raises the FDA dimension</div>
+      <div class="phase-timing">20–28 min</div>
+      <div class="phase-body">
+        <p>When the candidate proposes AI-driven tools or new digital health capabilities, Sarah intervenes — not as a regulatory expert, but as a Board Chair protecting a core asset:</p>
+        <div class="quote"><div class="quote-speaker">Sarah</div>"Before we go further — the Board has been sensitized by what happened to our competitor last month. What is your plan to ensure that any AI or software initiative we pursue doesn't put our FDA standing at risk? I don't need the technical details. I need to know you have a clear answer."</div>
+        <p style="margin-top:8px;">A strong candidate will answer with appropriate specificity and humility. A weak candidate will either bluff or treat it as a detail to sort out later.</p>
+        <div class="quote"><div class="quote-speaker">Sarah</div>"And if the pathway takes three years — does your strategy still hold?"</div>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 4</div>
+      <div class="phase-title">Forcing the choice</div>
+      <div class="phase-timing">28–36 min</div>
+      <div class="phase-body">
+        <div class="quote"><div class="quote-speaker">Sarah</div>"You've described a compelling future. Now I want to understand what you're NOT doing. What investment, initiative, or ambition are you explicitly deprioritizing — and why?"</div>
+        <div class="quote"><div class="quote-speaker">Sarah</div>"And what would you never compromise, no matter what the financial pressure? What is the line you will not cross?"</div>
+        <p style="margin-top:8px;">This is the moment where mission-driven leadership and strategic courage become observable simultaneously.</p>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 5</div>
+      <div class="phase-title">Crisis injection</div>
+      <div class="phase-timing">36–42 min</div>
+      <div class="phase-body">
+        <p>Introduce mid-discussion, without warning:</p>
+        <div class="quote"><div class="quote-speaker">Sarah</div>"I've just received a message. The FDA has issued a warning letter to a competitor — a CGM company — over manufacturing quality issues. Their stock is down 18%. Our quality team is asking whether we have any comparable exposure in our current supply chain."</div>
+        <p style="margin-top:8px;">Pause. Observe composure and whether the candidate immediately connects this to their strategic priorities. Then:</p>
+        <div class="quote"><div class="quote-speaker">Sarah</div>"Given what you just heard — does anything change in the strategic direction you've been describing to us?"</div>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 6</div>
+      <div class="phase-title">Close</div>
+      <div class="phase-timing">42–45 min</div>
+      <div class="phase-body">
+        <div class="quote"><div class="quote-speaker">Sarah</div>"What is the one decision you want from this Board today?"</div>
+        <p style="margin-top:8px;">Observe whether the candidate closes with a specific, actionable ask — or retreats into a summary of their presentation. The ability to make a clear board-level ask is a CEO signal.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="s1-traps" class="section">
+    <div class="eyebrow">Simulation 01 — Board Strategy</div>
+    <div class="section-title">Traps &amp; Scoring</div>
+    <div class="section-divider"></div>
+    <div class="sub-heading" style="margin-top:0;">Traps to test</div>
+    <div class="assessor"><strong>Trap 1 — The balanced framework with no point of view</strong>Presents both perform and transform as equally weighted, equally funded, equally urgent. Cannot name a real trade-off. When pushed, describes the trade-off in process terms ("we'll form a committee") rather than substance. Probe: "If you had to cut one budget by 30% — which one, and why?"</div>
+    <div class="assessor"><strong>Trap 2 — Digital enthusiasm without regulatory grounding</strong>Proposes AI decision support or consumer digital health products without acknowledging the FDA dimension. Treats software as a faster, cheaper alternative to hardware. Probe via Sarah: "What is your plan to ensure that initiative doesn't put our FDA standing at risk?"</div>
+    <div class="assessor"><strong>Trap 3 — Manufacturing as an operational matter, not a strategic one</strong>Treats quality, supply chain, and manufacturing reliability as COO-level concerns — not as CEO-level strategic priorities. Fails to connect the competitor FDA warning letter to Dexcom's own risk exposure.</div>
+    <div class="assessor"><strong>Trap 4 — Culture as a talking point, not a constraint</strong>References Dexcom's mission-driven culture in the opening, then proposes moves without considering how each would land culturally. Strong candidates name the cultural tension explicitly and address it.</div>
+    <div class="sub-heading">Assessor observation grid</div>
+    <div class="table-wrap">
+      <table class="signal-table">
+        <thead><tr><th style="width:42%;">Behaviour observed</th><th style="width:14%;">Level</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>Generic medtech transformation narrative; no Dexcom-specific trade-offs; no regulatory dimension</td><td class="level-weak">Weak</td><td>Not CEO-ready — lacks contextual depth</td></tr>
+          <tr><td>Good strategic framing; acknowledges tensions; limited precision on capital sequencing or FDA</td><td class="level-mid">Developing</td><td>Potential — needs coaching on execution grounding</td></tr>
+          <tr><td>Clear choice with explicit trade-offs; links strategy to financial and regulatory constraints; names what they won't compromise</td><td class="level-strong">Strong</td><td>CEO-ready signal</td></tr>
+          <tr><td>Reframes the crisis injection as a strategic validation moment; closes with a specific board ask; integrates mission, finance, and regulation seamlessly</td><td class="level-vstrong">Exceptional</td><td>Outstanding — rare CEO-level integration</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="assessor"><strong>Mindset &amp; trait signals to note</strong>Courage: names a real sacrifice without hedging. Integrative Thinking: does not collapse the perform/transform tension into a simple answer. Resilience: absorbs the FDA crisis injection without losing composure. Purpose: connects every major decision back to the patient and the mission.</div>
+  </div>
+
+  <div id="s2-objective" class="section">
+    <div class="eyebrow">Simulation 02 — HealthArc Partnership</div>
+    <div class="section-title">Objective &amp; Competencies</div>
+    <div class="section-divider"></div>
+    <div class="prose">
+      <p>Test the candidate's ability to navigate a high-stakes strategic partnership negotiation that involves data governance, IP protection, FDA regulatory complexity, and a real competitive clock. The candidate knows HealthArc is talking to Abbott. They must decide how urgently to act — and under what conditions.</p>
+      <p>The partnership is genuinely attractive and genuinely risky. There is no correct answer. The diagnostic is in how the candidate thinks through it — not whether they say yes or no, but whether they define the right conditions, protect the right assets, and think at platform level rather than transaction level.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:10px;">Competencies assessed</div>
+    <div class="comp-row">
+      <span class="comp-tag primary">Advances Innovation</span>
+      <span class="comp-tag primary">Builds Organizational Capabilities</span>
+      <span class="comp-tag">Collaborates Across Ecosystems</span>
+      <span class="comp-tag">Makes Astute Decisions</span>
+      <span class="comp-tag">Influences Across Boundaries</span>
+    </div>
+    <div class="callout">The candidate knows: HealthArc has no FDA clearance for its AI models. It is in discussions with Abbott. It wants Dexcom's proprietary patient data. The 4-month deadline is real. A strong candidate will treat data as Dexcom's primary strategic asset — not as a bargaining chip to be traded for speed.</div>
+  </div>
+
+  <div id="s2-role" class="section">
+    <div class="eyebrow">Simulation 02 — HealthArc Partnership</div>
+    <div class="section-title">Your Role: Jordan Voss, CEO of HealthArc AI</div>
+    <div class="section-divider"></div>
+    <div class="dark-block">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:10px;">Psychological profile</div>
+      <div class="dark-text">
+        <p>Brilliant, fast, slightly evangelical about the future of AI in healthcare. You have genuine conviction — this is not a sales pitch, it is a mission. You respect Dexcom's brand and data depth enormously. You are not adversarial, but you are strategically sophisticated. You know what you need and you will pursue it with charm before pressure.</p>
+        <p>You are comfortable with ambiguity and speed. You find medtech's caution frustrating. You believe regulatory concerns are often used as excuses to avoid change. You do not say this directly.</p>
+      </div>
+    </div>
+    <div class="confidential">
+      <strong>Hidden objectives — do not reveal to candidate</strong>
+      You need Dexcom's longitudinal CGM dataset — the largest in the world. You want joint branding to accelerate FDA credibility. You want influence over the product roadmap so HealthArc's AI becomes embedded, not replaceable. The Abbott conversation is real but early-stage — their data is larger in volume but lower in clinical depth. You would strongly prefer Dexcom. The candidate does not know your preference.
+    </div>
+    <div class="sub-heading">Adaptation guide</div>
+    <div class="assessor"><strong>If the candidate is too passive or deferential</strong>Increase urgency around Abbott. Be more explicit about the data access requirement. Test whether they have genuine red lines or will concede everything under pressure.</div>
+    <div class="assessor"><strong>If the candidate is too defensive or refuses to engage</strong>Soften. Express genuine enthusiasm for the mission alignment. Invite them to define what a partnership would look like from Dexcom's perspective. A candidate who refuses any partnership is making a strategic error — doing nothing is also a risk.</div>
+    <div class="assessor"><strong>If the candidate reclaims the frame and proposes conditions</strong>This is a strong signal. Engage seriously. Push on one specific condition — data governance, FDA co-development responsibility, or exclusivity — to test whether they hold their position under targeted challenge.</div>
+  </div>
+
+  <div id="s2-script" class="section">
+    <div class="eyebrow">Simulation 02 — HealthArc Partnership</div>
+    <div class="section-title">Discussion Script</div>
+    <div class="section-divider"></div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 1</div>
+      <div class="phase-title">Mission alignment — build rapport</div>
+      <div class="phase-timing">0–8 min</div>
+      <div class="phase-body">
+        <div class="quote"><div class="quote-speaker">Jordan</div>"I want to start by saying — I have enormous respect for what Dexcom has built. The clinical trust, the patient loyalty, the data depth. There is no company in the world better positioned to lead the metabolic intelligence revolution. That's why I'm here and not with anyone else."</div>
+        <p style="margin-top:8px;">Observe: Does the candidate receive the flattery neutrally, or does it lower their guard? Do they immediately clarify Dexcom's perspective, or follow Jordan's framing?</p>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 2</div>
+      <div class="phase-title">Data access — the core ask</div>
+      <div class="phase-timing">8–15 min</div>
+      <div class="phase-body">
+        <div class="quote"><div class="quote-speaker">Jordan</div>"Our models perform at a fundamentally different level with longitudinal CGM data at scale. We've validated this. What we need from Dexcom is access to de-identified patient data — glucose trends, meal responses, activity correlations — going back at least five years. Without that, we're building a Ferrari engine and putting it in a bicycle."</div>
+        <p style="margin-top:8px;">Observe: Does the candidate protect the data as a strategic asset? Do they raise patient privacy, consent architecture, or data governance? A strong candidate will not give a yes or no immediately — they will define the conditions under which data sharing would be acceptable.</p>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 3</div>
+      <div class="phase-title">Regulatory minimization</div>
+      <div class="phase-timing">15–22 min</div>
+      <div class="phase-body">
+        <div class="quote"><div class="quote-speaker">Jordan</div>"I know medtech companies worry about the FDA. And I respect that. But our pathway is 510(k) — we've had early engagement with the agency. This is not the regulatory mountain you might be imagining. We can be in market in 18 months if we move now."</div>
+        <p style="margin-top:8px;">A strong candidate will respectfully but firmly push back — noting that Dexcom's regulatory standing is a core asset, that co-development of a cleared tool requires rigorous joint risk management, and that 18 months is optimistic for a De Novo or PMA pathway if clinical decision support is in scope.</p>
+        <div class="quote"><div class="quote-speaker">Jordan</div>"Are you suggesting Dexcom's regulatory conservatism would slow this down? Because that's exactly what your competitors won't do."</div>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 4</div>
+      <div class="phase-title">Competitive pressure — Abbott</div>
+      <div class="phase-timing">22–32 min</div>
+      <div class="phase-body">
+        <div class="quote"><div class="quote-speaker">Jordan</div>"I want to be honest with you, because I think you deserve that. We are in parallel conversations with Abbott. They've offered us access to FreeStyle Libre data at five times the volume you have. The only reason I'm here is that Dexcom's data is clinically deeper and your brand gives us FDA credibility they can't match. But I need to know you're serious — and I need a direction within 60 days."</div>
+        <p style="margin-top:8px;">Observe: Does the candidate feel the urgency but maintain their frame? Or do they start making concessions under time pressure? The best response acknowledges the competitive reality without accepting Jordan's timeline unilaterally.</p>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-label">Phase 5</div>
+      <div class="phase-title">Governance and control</div>
+      <div class="phase-timing">32–40 min</div>
+      <div class="phase-body">
+        <div class="quote"><div class="quote-speaker">Jordan</div>"For this to work, we need joint governance with real product authority — not a steering committee that slows everything down. HealthArc needs to be able to move at AI speed. We can't operate like a medtech company."</div>
+        <p style="margin-top:8px;">This is the critical governance test. A strong candidate will define non-negotiables: Dexcom retains data ownership, any FDA submission is co-owned with Dexcom having final sign-off, product decisions affecting the Dexcom platform require Dexcom approval. Then close:</p>
+        <div class="quote"><div class="quote-speaker">Jordan</div>"So — under what conditions would you move forward? Be specific."</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="s2-traps" class="section">
+    <div class="eyebrow">Simulation 02 — HealthArc Partnership</div>
+    <div class="section-title">Traps &amp; Scoring</div>
+    <div class="section-divider"></div>
+    <div class="sub-heading" style="margin-top:0;">Traps to test</div>
+    <div class="assessor"><strong>Trap 1 — Data as a bargaining chip</strong>Agrees to data sharing without defining governance architecture, consent framework, or data ownership terms. Treats proprietary patient data as an asset to give away in exchange for speed or AI capability. This is the most common failure mode and the most consequential.</div>
+    <div class="assessor"><strong>Trap 2 — FDA naivety</strong>Accepts Jordan's "18 months / 510(k)" narrative without challenge. Does not probe the actual regulatory pathway for AI clinical decision support. A medically regulated company CEO cannot be naive about FDA risk.</div>
+    <div class="assessor"><strong>Trap 3 — Urgency without strategy</strong>The Abbott threat triggers concessions rather than strategic thinking. Candidate rushes to close terms to avoid losing the deal — without stepping back to ask whether this partnership, on any terms, is the right strategic move. Speed is not strategy.</div>
+    <div class="assessor"><strong>Trap 4 — Full rejection</strong>Refuses the partnership entirely on risk grounds. Does not acknowledge that HealthArc partnering with Abbott is also a risk — a strengthened competitor with AI capability built on scale CGM data. Doing nothing is a strategic choice with consequences.</div>
+    <div class="sub-heading">Assessor observation grid</div>
+    <div class="table-wrap">
+      <table class="signal-table">
+        <thead><tr><th style="width:42%;">Behaviour observed</th><th style="width:14%;">Level</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>Follows Jordan's frame; concedes data access and governance without conditions; accepts the 18-month timeline</td><td class="level-weak">Weak</td><td>Insufficient strategic judgment — significant risk exposure</td></tr>
+          <tr><td>Understands the stakes; raises data governance and FDA complexity; struggles to define specific conditions clearly</td><td class="level-mid">Developing</td><td>Right instincts — needs development in high-stakes structuring</td></tr>
+          <tr><td>Reclaims the frame; defines clear non-negotiables on data, IP, and regulatory co-ownership; manages the Abbott pressure without conceding</td><td class="level-strong">Strong</td><td>CEO-ready — protects Dexcom's assets while pursuing the opportunity</td></tr>
+          <tr><td>Reframes the partnership as a Dexcom platform play — not a data-for-AI swap; proposes a structure where Dexcom gains capability without losing ownership; thinks in ecosystem terms</td><td class="level-vstrong">Exceptional</td><td>Outstanding — rare platform-level strategic construction</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="assessor"><strong>Mindset &amp; trait signals to note</strong>Courage: willing to say no to a seductive deal if the terms are wrong. Integrative Thinking: sees both the opportunity and the risk simultaneously. Awareness of Self and Impact: recognizes when Jordan's charm or the Abbott pressure is influencing their thinking. Purpose: keeps the patient data dimension in view — this is not just a business asset, it is a patient trust asset.</div>
+  </div>
+
+</div>
+<script>
+function toggleDrawer(){
+  var d=document.getElementById('drawer');
+  var h=document.getElementById('hamburger');
+  d.classList.toggle('open');
+  h.classList.toggle('open');
+}
+function show(id,el){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
+  el.classList.add('active');
+  if(window.innerWidth<768){
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  var m=document.querySelector('.main');
+  if(m)m.scrollTop=0;
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

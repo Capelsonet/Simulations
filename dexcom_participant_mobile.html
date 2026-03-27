@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dexcom — CEO Assessment Briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0d1b2e;--navy2:#1a2e45;
+  --gold:#b8935a;
+  --green:#1a6b3c;--green-light:#eaf3de;
+  --cream:#f5f0e8;--cream2:#ede7d9;
+  --text:#1a1a1a;--text2:#4a4a4a;--text3:#7a7a7a;
+  --white:#ffffff;
+}
+html,body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);}
+
+/* ── TOPBAR (mobile header) ── */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.topbar-logo{font-family:'Libre Baskerville',serif;font-size:16px;color:var(--gold);letter-spacing:0.02em;}
+.topbar-sub{font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;}
+.hamburger{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:5px;}
+.hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,0.6);border-radius:1px;transition:all 0.2s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ── DRAWER NAV ── */
+.drawer{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:var(--navy);z-index:200;
+  transform:translateX(-100%);transition:transform 0.25s ease;
+  overflow-y:auto;display:flex;flex-direction:column;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-header{padding:20px 20px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);}
+.drawer-logo{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--gold);}
+.drawer-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer;padding:4px 8px;line-height:1;}
+.drawer-nav{flex:1;padding:8px 0;}
+.nav-section-label{padding:16px 20px 4px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.2);}
+.nav-item{display:flex;align-items:center;gap:12px;padding:13px 20px;cursor:pointer;font-size:14px;color:rgba(255,255,255,0.5);border-left:3px solid transparent;transition:all 0.15s;}
+.nav-item:active{background:rgba(255,255,255,0.04);}
+.nav-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(184,147,90,0.08);}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.drawer-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.08);}
+.badge{display:inline-block;font-size:10px;background:rgba(184,147,90,0.15);color:var(--gold);padding:4px 10px;border-radius:2px;letter-spacing:0.08em;}
+
+/* ── MAIN CONTENT ── */
+.main{min-height:100vh;}
+.section{display:none;padding:28px 20px 48px;}
+.section.active{display:block;}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:'Libre Baskerville',serif;font-size:24px;color:var(--navy);line-height:1.25;}
+.section-divider{width:36px;height:2px;background:var(--gold);margin:14px 0 24px;}
+.sub-heading{font-family:'Libre Baskerville',serif;font-size:17px;color:var(--navy);margin:28px 0 14px;}
+.prose{font-size:14px;line-height:1.85;color:var(--text2);}
+.prose p{margin-bottom:1em;}
+
+/* ── STAT CARDS (responsive grid) ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px;}
+.stat-card{background:var(--white);border-radius:4px;padding:16px;border:1px solid rgba(0,0,0,0.06);}
+.stat-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.stat-value{font-family:'Libre Baskerville',serif;font-size:20px;color:var(--navy);line-height:1.2;}
+.stat-delta{font-size:12px;color:var(--text3);margin-top:4px;}
+
+/* ── PERFORM / TRANSFORM ── */
+.pt-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:20px;}
+@media(min-width:540px){.pt-grid{grid-template-columns:1fr 1fr;}}
+.pt-block{background:var(--white);border-radius:4px;padding:18px 20px;border:1px solid rgba(0,0,0,0.06);}
+.pt-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;font-weight:500;}
+.pt-label-perform{color:#185fa5;}
+.pt-label-transform{color:var(--green);}
+.pt-item{display:flex;gap:10px;margin-bottom:9px;font-size:13px;line-height:1.6;color:var(--text2);}
+.pt-bullet{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+.pt-bullet-perform{background:#185fa5;}
+.pt-bullet-transform{background:var(--green);}
+
+/* ── CALLOUT ── */
+.callout{background:var(--cream2);border-left:3px solid var(--gold);padding:14px 16px;font-size:13.5px;line-height:1.75;color:var(--text2);margin-bottom:20px;}
+.callout-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:500;}
+
+/* ── ALERT ── */
+.alert{background:#fdf2f2;border-left:3px solid #c0392b;padding:14px 16px;font-size:13.5px;line-height:1.75;color:#4a1a1a;margin-bottom:20px;}
+.alert-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#c0392b;margin-bottom:6px;font-weight:500;}
+
+/* ── DATA TABLE (scrollable on small screens) ── */
+.table-wrap{overflow-x:auto;margin-bottom:20px;-webkit-overflow-scrolling:touch;}
+.data-table{width:100%;min-width:420px;border-collapse:collapse;font-size:13px;}
+.data-table th{text-align:left;font-size:10px;letter-spacing:0.09em;text-transform:uppercase;color:var(--text3);padding:8px 10px;border-bottom:1px solid rgba(0,0,0,0.1);}
+.data-table td{padding:10px 10px;border-bottom:1px solid rgba(0,0,0,0.05);color:var(--text2);vertical-align:top;}
+.data-table tr:last-child td{border-bottom:none;}
+.val-red{color:#c0392b;font-weight:500;}
+.val-green{color:#27ae60;font-weight:500;}
+
+/* ── EMAIL BLOCK ── */
+.email-block{background:var(--white);border:1px solid rgba(0,0,0,0.08);border-radius:4px;padding:18px;margin-bottom:20px;}
+.email-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,0.06);}
+.email-avatar{width:36px;height:36px;border-radius:50%;background:#e6f1fb;color:#185fa5;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;}
+.email-from{font-size:13px;font-weight:500;color:var(--navy);}
+.email-meta{font-size:11px;color:var(--text3);}
+.email-body{font-size:13.5px;line-height:1.75;color:var(--text2);}
+.email-body p{margin-bottom:0.7em;}
+.email-sig{font-size:12px;color:var(--text3);margin-top:10px;}
+
+/* ── ACCORDION ── */
+.acc-item{border:1px solid rgba(0,0,0,0.08);border-radius:4px;overflow:hidden;margin-bottom:8px;background:var(--white);}
+.acc-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;cursor:pointer;font-size:14px;font-weight:500;color:var(--navy2);}
+.acc-arrow{transition:transform 0.2s;color:var(--gold);font-size:12px;flex-shrink:0;margin-left:8px;}
+.acc-body{display:none;padding:12px 16px 16px;font-size:13.5px;line-height:1.75;color:var(--text2);border-top:1px solid rgba(0,0,0,0.05);}
+.acc-body.open{display:block;}
+.acc-arrow.open{transform:rotate(180deg);}
+
+/* ── PERSONA CARDS ── */
+.persona-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:20px;}
+@media(min-width:480px){.persona-grid{grid-template-columns:1fr 1fr;}}
+.persona{background:var(--white);border-radius:4px;padding:16px;border:1px solid rgba(0,0,0,0.06);}
+.persona-role{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.persona-name{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:8px;}
+.persona-text{font-size:13px;line-height:1.65;color:var(--text2);}
+.tag{display:inline-block;margin-top:8px;font-size:11px;padding:2px 8px;border-radius:2px;}
+.tag-green{background:#eaf3de;color:#3b6d11;}
+.tag-red{background:#faece7;color:#993c1d;}
+.tag-blue{background:#e6f1fb;color:#185fa5;}
+.tag-amber{background:#fef3c7;color:#92400e;}
+.tag-purple{background:#ede9fe;color:#5b21b6;}
+
+/* ── BOARD CARDS ── */
+.board-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:20px;}
+.board-card{background:var(--white);border-radius:4px;padding:16px 18px;border:1px solid rgba(0,0,0,0.06);display:flex;gap:14px;align-items:flex-start;}
+.avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;}
+.av-blue{background:#dbeafe;color:#1e40af;}
+.av-green{background:#dcfce7;color:#166534;}
+.av-amber{background:#fef3c7;color:#92400e;}
+.av-purple{background:#ede9fe;color:#5b21b6;}
+.bm-role{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.bm-name{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:6px;}
+.bm-text{font-size:13px;line-height:1.65;color:var(--text2);}
+
+/* ── DARK BLOCK ── */
+.dark-block{background:var(--navy);border-radius:4px;padding:22px;margin-top:20px;margin-bottom:16px;}
+.dark-question{font-family:'Libre Baskerville',serif;font-size:17px;color:white;line-height:1.55;margin-bottom:12px;}
+.dark-text{font-size:13px;line-height:1.75;color:rgba(255,255,255,0.6);}
+
+/* ── ASSIGNMENT ── */
+.sim-block{background:var(--navy);border-radius:4px;padding:22px;margin-top:4px;}
+.sim-item{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.1);}
+.sim-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+.sim-num{font-size:10px;letter-spacing:0.14em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.sim-title{font-family:'Libre Baskerville',serif;font-size:15px;color:white;margin-bottom:8px;}
+.sim-text{font-size:13px;line-height:1.7;color:rgba(255,255,255,0.6);}
+
+/* ── MISC ── */
+.partner-pill{display:inline-block;background:rgba(184,147,90,0.12);border:1px solid rgba(184,147,90,0.25);border-radius:2px;padding:3px 10px;font-size:11px;color:var(--gold);letter-spacing:0.06em;margin-bottom:16px;}
+.spacer{margin-top:24px;}
+.tension{background:#fff8f0;border:1px solid rgba(184,147,90,0.3);border-radius:4px;padding:14px 16px;margin-bottom:16px;}
+.tension-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:500;}
+.tension-text{font-size:13.5px;line-height:1.7;color:var(--text2);}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    <div class="topbar-logo">Dexcom</div>
+    <div class="topbar-sub">CEO Assessment Briefing</div>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-logo">Dexcom</div>
+    <button class="drawer-close" onclick="toggleDrawer()">✕</button>
+  </div>
+  <nav class="drawer-nav">
+    <div class="nav-item active" onclick="show('overview',this)"><span class="nav-dot"></span>Overview</div>
+    <div class="nav-item" onclick="show('company',this)"><span class="nav-dot"></span>Company</div>
+    <div class="nav-item" onclick="show('financials',this)"><span class="nav-dot"></span>Financials</div>
+    <div class="nav-item" onclick="show('market',this)"><span class="nav-dot"></span>Market</div>
+    <div class="nav-item" onclick="show('leadership',this)"><span class="nav-dot"></span>Leadership team</div>
+    <div class="nav-section-label">Simulations</div>
+    <div class="nav-item" onclick="show('board',this)"><span class="nav-dot"></span>Board discussion</div>
+    <div class="nav-item" onclick="show('partnership',this)"><span class="nav-dot"></span>Partnership</div>
+    <div class="nav-item" onclick="show('assignment',this)"><span class="nav-dot"></span>Assignment</div>
+  </nav>
+  <div class="drawer-footer">
+    <span class="badge">Confidential</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="section active">
+    <div class="eyebrow">Strategic Context</div>
+    <div class="section-title">The Dexcom Moment</div>
+    <div class="section-divider"></div>
+    <div class="prose">
+      <p>Dexcom has built a dominant position in continuous glucose monitoring (CGM) through relentless hardware innovation, a mission-driven culture, and deep credibility with the diabetes specialist community. Its G-series platform is the clinical gold standard. That foundation is not at risk — but the next chapter of growth depends on decisions that will fundamentally reshape what kind of company Dexcom becomes.</p>
+      <p>Two forces are converging. First, the CGM market is expanding beyond its traditional base of insulin-dependent Type 1 patients toward the far larger population of Type 2 diabetics, metabolic health consumers, and wellness seekers. This transition requires new channels — OTC, pharmacy, consumer retail — and new commercial models that Dexcom has not historically needed.</p>
+      <p>Second, the value architecture of the industry is shifting. Hardware margins face increasing pressure from commoditization and pricing competition. The next layer of value — and the next source of defensible differentiation — lies in software, data intelligence, and ecosystem integration. Dexcom has the data. The question is whether it builds, buys, or partners its way to monetizing it.</p>
+      <p>Both agendas must be pursued simultaneously. The perform agenda — flawless execution on the core, protecting manufacturing quality, defending regulatory standing — cannot be sacrificed to fund the transform agenda. The incoming CEO must hold both with equal discipline.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:12px;">The core tension</div>
+    <div class="tension">
+      <div class="tension-label">Analyst observation</div>
+      <div class="tension-text">Dexcom's near-term growth depends on flawless execution of its existing platform. Its long-term relevance depends on becoming something its current organization is not yet equipped to be. Managing this transition without disrupting the core is the defining leadership challenge of the next CEO.</div>
+    </div>
+  </div>
+
+  <!-- COMPANY -->
+  <div id="company" class="section">
+    <div class="eyebrow">Company Profile</div>
+    <div class="section-title">Dexcom, Inc.</div>
+    <div class="section-divider"></div>
+    <div class="card-grid">
+      <div class="stat-card"><div class="stat-label">Annual revenue</div><div class="stat-value">~$4.0B</div><div class="stat-delta">FY 2024</div></div>
+      <div class="stat-card"><div class="stat-label">Employees</div><div class="stat-value">~10,000</div><div class="stat-delta">Global headcount</div></div>
+      <div class="stat-card"><div class="stat-label">Core market</div><div class="stat-value">CGM</div><div class="stat-delta">Continuous glucose monitoring</div></div>
+    </div>
+    <div class="prose">
+      <p>Dexcom is the world's leading provider of continuous glucose monitoring systems, with a platform spanning wearable biosensors, reader devices, and a connected mobile ecosystem. Its G7 sensor — the thinnest and most accurate CGM to date — is approved across major markets and deeply embedded in clinical workflows for Type 1 diabetes management.</p>
+      <p>The company's culture is defined by its mission: making life easier for people with diabetes. This sense of purpose is a genuine competitive asset — it drives retention, attracts talent, and creates an emotional connection with patients that competitors struggle to replicate.</p>
+      <p>Dexcom has strategic aspirations to become a software-enabled organization. Its current revenue model remains hardware-dominated. The tension between that aspiration and current organizational capability is the central challenge of the next phase.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:12px;">Strategic agenda — perform and transform</div>
+    <div class="pt-grid">
+      <div class="pt-block">
+        <div class="pt-label pt-label-perform">Perform</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-perform"></span>Grow market share in core Type 1 CGM segment</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-perform"></span>Flawless execution across manufacturing, quality, and supply chain</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-perform"></span>Maintain FDA regulatory standing and product safety record</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-perform"></span>Continue platform innovation (G-series next generation)</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-perform"></span>Preserve mission-driven, high-integrity culture</div>
+      </div>
+      <div class="pt-block">
+        <div class="pt-label pt-label-transform">Transform</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-transform"></span>Expand into OTC, pharmacy, and consumer channels</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-transform"></span>Build recurring revenue through software services and data analytics</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-transform"></span>Pursue partnerships, licensing, and acquisitions in digital health</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-transform"></span>Enter adjacent markets: Type 2 diabetes, metabolic health, wellness</div>
+        <div class="pt-item"><span class="pt-bullet pt-bullet-transform"></span>Build global scale with new market access models</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:12px;">Capability gap — software &amp; digital</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Dimension</th><th>Dexcom today</th><th>Required for platform ambition</th></tr></thead>
+        <tbody>
+          <tr><td>Software engineers</td><td class="val-red">~400 (est.)</td><td>800–1,200</td></tr>
+          <tr><td>AI / data analytics</td><td class="val-red">Early-stage</td><td>Advanced, productized</td></tr>
+          <tr><td>Consumer digital experience</td><td class="val-red">Clinical-grade UX</td><td>Consumer-grade, mass market</td></tr>
+          <tr><td>OTC / retail channel capability</td><td class="val-red">Nascent</td><td>Full commercial infrastructure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">Dexcom cannot close this gap organically within a commercially relevant timeframe. Strategic partnerships, acquisitions, or licensing arrangements will be required alongside internal capability building.</div>
+  </div>
+
+  <!-- FINANCIALS -->
+  <div id="financials" class="section">
+    <div class="eyebrow">Financial Performance</div>
+    <div class="section-title">Key Metrics &amp; Pressures</div>
+    <div class="section-divider"></div>
+    <div class="card-grid">
+      <div class="stat-card"><div class="stat-label">Revenue</div><div class="stat-value">~$4.0B</div><div class="stat-delta">FY 2024</div></div>
+      <div class="stat-card"><div class="stat-label">Gross margin</div><div class="stat-value">~63%</div><div class="stat-delta">Under pressure from mix shift</div></div>
+      <div class="stat-card"><div class="stat-label">R&amp;D spend</div><div class="stat-value">~15%</div><div class="stat-delta">% of revenue</div></div>
+    </div>
+    <div class="callout" style="margin-bottom:20px;"><div class="callout-label">Note</div>Financial figures and growth projections below are fictionalized for assessment purposes. They are directionally grounded in Dexcom's public context but should not be treated as actual company data.</div>
+    <div class="eyebrow" style="margin-bottom:12px;">Investor expectations vs. reality</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Metric</th><th>Market expectation</th><th>Current trajectory</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue growth (next 2 yrs)</td><td class="val-green">+15–18% CAGR</td><td class="val-red">Slowing — core market maturing</td></tr>
+          <tr><td>Gross margin</td><td class="val-green">Stable or expanding</td><td class="val-red">Compression from OTC pricing</td></tr>
+          <tr><td>Software / recurring revenue</td><td class="val-green">Visible progress by 2026</td><td class="val-red">No clear monetization model yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">"We are supportive of the long-term platform vision. But we need to see a credible path to margin recovery — not just growth investment." — Institutional investor feedback</div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:12px;">CFO — Internal note</div>
+    <div class="email-block">
+      <div class="email-header">
+        <div class="email-avatar">CF</div>
+        <div>
+          <div class="email-from">Chief Financial Officer</div>
+          <div class="email-meta">Confidential — internal distribution only</div>
+        </div>
+      </div>
+      <div class="email-body">
+        <p>We face a genuine capital allocation dilemma. The OTC launch, digital platform investment, and international expansion all require meaningful funding. Meanwhile, manufacturing quality improvements and supply chain resilience cannot be deferred without regulatory and reputational risk.</p>
+        <p>We will need to make explicit choices about sequencing. We cannot fund all priorities at the same pace.</p>
+      </div>
+      <div class="email-sig">— CFO</div>
+    </div>
+  </div>
+
+  <!-- MARKET -->
+  <div id="market" class="section">
+    <div class="eyebrow">Market Dynamics</div>
+    <div class="section-title">A Market in Transition</div>
+    <div class="section-divider"></div>
+    <div class="prose">
+      <p>The CGM market is undergoing its most significant structural shift since the technology emerged. For two decades, growth was driven by expanding penetration within the insulin-dependent Type 1 population — a clinically managed, reimbursed, specialist-driven market. That model is approaching saturation in developed markets.</p>
+      <p>The next growth frontier is structurally different: Type 2 diabetics, metabolic health consumers, and the wellness market. This population is larger by an order of magnitude — but it is price-sensitive, channel-agnostic, and not managed by endocrinologists. Reaching it requires pharmacy and OTC distribution, consumer marketing capability, and a pricing architecture that Dexcom does not currently have.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">Type 1 — core market <span class="acc-arrow">▼</span></div>
+      <div class="acc-body">Dexcom's stronghold. High clinical loyalty, strong reimbursement coverage, deep HCP relationships. Growth is decelerating as penetration approaches ceiling in the US and Europe. Competitive pressure from Abbott (FreeStyle Libre) is intensifying on price and convenience. Defending this base requires continued product superiority and manufacturing reliability.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">Type 2 — the growth opportunity <span class="acc-arrow">▼</span></div>
+      <div class="acc-body">The Stelo OTC launch (2024) is Dexcom's first step into this segment — a lower-cost, non-prescription CGM for Type 2 patients not on insulin. Early results are promising but adoption remains below expectations. The channel (pharmacy, retail) is unfamiliar territory. Reimbursement is limited. Success here requires a fundamentally different commercial model.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">Consumer / wellness <span class="acc-arrow">▼</span></div>
+      <div class="acc-body">An emerging but unproven segment. Interest from fitness, longevity, and metabolic wellness consumers is real, but willingness to pay at CGM price points remains limited outside early adopters. The regulatory boundary between a consumer wellness product and a medical device is a genuine constraint — any repositioning must be managed carefully with the FDA.</div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">Payers &amp; health systems <span class="acc-arrow">▼</span></div>
+      <div class="acc-body">Willing to fund CGM when clinical outcomes evidence is strong. Increasingly interested in integrated care models that combine monitoring with decision support. Coverage expansion for Type 2 is progressing but uneven across markets. Value-based contracts are becoming more common — creating both opportunity and risk for companies that cannot demonstrate outcomes data.</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:12px;">Regulatory reality</div>
+    <div class="tension">
+      <div class="tension-label">FDA constraint</div>
+      <div class="tension-text">Every product claim, software update, and new indication requires FDA clearance or approval. The regulatory pathway for AI-driven decision support tools is still evolving — 510(k) vs. De Novo vs. PMA creates genuine uncertainty. Moving too fast risks a warning letter or recall that would damage Dexcom's most valuable asset: its regulatory credibility. Moving too slowly cedes ground to less regulated digital health entrants.</div>
+    </div>
+  </div>
+
+  <!-- LEADERSHIP -->
+  <div id="leadership" class="section">
+    <div class="eyebrow">Internal Perspectives</div>
+    <div class="section-title">Leadership Team</div>
+    <div class="section-divider"></div>
+    <div class="persona-grid">
+      <div class="persona">
+        <div class="persona-role">CTO</div>
+        <div class="persona-name">Marcus Chen</div>
+        <div class="persona-text">Believes Dexcom's long-term moat is a software and data platform, not hardware. Advocates moving aggressively into AI-driven decision support before competitors commoditize the sensor layer.</div>
+        <span class="tag tag-green">Platform advocate</span>
+      </div>
+      <div class="persona">
+        <div class="persona-role">COO</div>
+        <div class="persona-name">Sandra Oliveira</div>
+        <div class="persona-text">Focused on manufacturing reliability and supply chain resilience. Concerned that aggressive product diversification creates quality risk and regulatory exposure. Warns that the Stelo OTC launch is already stretching operations.</div>
+        <span class="tag tag-red">Execution-first</span>
+      </div>
+      <div class="persona">
+        <div class="persona-role">CCO</div>
+        <div class="persona-name">James Whitfield</div>
+        <div class="persona-text">Sees enormous commercial opportunity in the Type 2 and OTC channel transition. Believes Dexcom is underinvesting in consumer marketing and retail channel development relative to the size of the prize.</div>
+        <span class="tag tag-green">Consumer growth champion</span>
+      </div>
+      <div class="persona">
+        <div class="persona-role">Chief Medical Officer</div>
+        <div class="persona-name">Dr. Priya Nair</div>
+        <div class="persona-text">Stresses the primacy of clinical evidence and FDA integrity. Any digital health or AI product must have a clear regulatory pathway and validated outcomes data before commercial launch. The company's reputation is built on clinical trust.</div>
+        <span class="tag tag-blue">Evidence and compliance</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOARD -->
+  <div id="board" class="section">
+    <div class="eyebrow">Simulation 01</div>
+    <div class="section-title">Board Strategy Discussion</div>
+    <div class="section-divider"></div>
+    <div class="callout">You are meeting the Dexcom Board of Directors as part of the CEO transition process. The Board is conducting a strategic review ahead of the leadership change. They want to understand your view of Dexcom's strategic direction over the next three years — what you would protect, what you would accelerate, and what choices you would make. The discussion will be direct and challenging.</div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:14px;">Board composition</div>
+    <div class="board-grid">
+      <div class="board-card">
+        <div class="avatar av-blue">SM</div>
+        <div>
+          <div class="bm-role">Board Chair</div>
+          <div class="bm-name">Sarah Morgan</div>
+          <div class="bm-text">Former CEO of a global medtech company. Deeply familiar with the perform/transform tension in device companies. Values clear strategic conviction and will push hard on trade-offs. Protective of Dexcom's mission and culture.</div>
+          <span class="tag tag-blue">Strategy &amp; mission</span>
+        </div>
+      </div>
+      <div class="board-card">
+        <div class="avatar av-green">DK</div>
+        <div>
+          <div class="bm-role">Investor Director</div>
+          <div class="bm-name">David Kim</div>
+          <div class="bm-text">Partner at a major healthcare-focused investment fund. Focused on capital allocation discipline, margin recovery, and a credible path to software revenue. Skeptical of transformation investment without near-term financial milestones.</div>
+          <span class="tag tag-green">Capital discipline</span>
+        </div>
+      </div>
+      <div class="board-card">
+        <div class="avatar av-amber">EF</div>
+        <div>
+          <div class="bm-role">Technology Director</div>
+          <div class="bm-name">Dr. Elena Fischer</div>
+          <div class="bm-text">Former Chief Innovation Officer at a digital health company. Believes Dexcom is moving too slowly on AI and data monetization. Will challenge the CEO on digital capability gaps and the pace of the platform transition.</div>
+          <span class="tag tag-amber">Digital acceleration</span>
+        </div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="eyebrow" style="margin-bottom:12px;">Pre-read memo — Board context</div>
+    <div class="prose">
+      <p>The Board has reviewed recent analyst reports expressing concern about Dexcom's growth trajectory. Revenue growth has decelerated from 24% to a projected 11% for FY2025. The Stelo OTC launch, while strategically correct, has underperformed initial volume expectations. Meanwhile, Abbott's FreeStyle Libre continues to gain share on price in the Type 2 segment.</p>
+      <p>The Board is aligned on the long-term strategic direction — software-enabled platform, consumer expansion, data ecosystem. What it needs from the incoming CEO is a clear view of sequencing, investment prioritization, and how to manage the transition without compromising the core business or regulatory standing.</p>
+      <p>The Board is also mindful of regulatory risk. A recent FDA warning letter to a competitor CGM company has heightened sensitivity around manufacturing quality and the risks of moving too fast on AI-driven clinical tools without a clear clearance pathway.</p>
+    </div>
+    <div class="dark-block">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:10px;">The strategic question</div>
+      <div class="dark-question">How do you grow Dexcom beyond its core — into OTC, consumer, and digital health — without compromising the manufacturing quality, regulatory integrity, and mission-driven culture that built its leadership position?</div>
+      <div class="dark-text">The Board is not asking you to choose between performing and transforming. It is asking how you sequence the two, what you are willing to sacrifice, and what you will never trade away. That is a CEO-level question. It requires a CEO-level answer.</div>
+    </div>
+  </div>
+
+  <!-- PARTNERSHIP -->
+  <div id="partnership" class="section">
+    <div class="eyebrow">Simulation 02 — Partnership</div>
+    <div class="section-title">HealthArc AI</div>
+    <div class="section-divider"></div>
+    <div class="partner-pill">Proposed strategic partner</div>
+    <div class="card-grid">
+      <div class="stat-card"><div class="stat-label">Founded</div><div class="stat-value">5 yrs</div><div class="stat-delta">ago</div></div>
+      <div class="stat-card"><div class="stat-label">Employees</div><div class="stat-value">280</div></div>
+      <div class="stat-card"><div class="stat-label">VC raised</div><div class="stat-value">$110M</div></div>
+    </div>
+    <div class="prose">
+      <p>HealthArc AI is a digital health analytics company specializing in AI-driven metabolic intelligence. Its platform ingests continuous biosensor data — glucose, heart rate variability, sleep, activity — and generates predictive models for metabolic outcomes, medication adherence, and behavioral interventions. Its algorithms have been trained on datasets from academic medical centers but have not yet achieved FDA clearance for clinical decision support.</p>
+      <p>HealthArc is positioning itself as the intelligence layer in an integrated metabolic health platform. It has partnered with two pharmacy chains and one major health insurer for pilot programs. Its CEO believes the future of CGM is not the sensor — it is the insight layer built on top of the sensor data.</p>
+      <p>HealthArc has approached Dexcom with a partnership proposal. The strategic logic is clear: Dexcom has the world's largest proprietary CGM dataset and a trusted clinical brand. HealthArc has the AI capability and software infrastructure Dexcom currently lacks. Together, they could accelerate the platform vision by 2–3 years compared to organic development.</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="tension">
+      <div class="tension-label">Strategic tension</div>
+      <div class="tension-text">A partnership with HealthArc would accelerate Dexcom's digital health ambitions — but it would also mean sharing proprietary patient data with an external party, ceding some control over the product roadmap, and creating a dependency on a company that is actively talking to Dexcom's competitors. The FDA dimension adds further complexity: HealthArc's AI models are not yet cleared, and co-development of a regulated decision support tool would expose Dexcom to regulatory risk it does not currently carry.</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="alert">
+      <div class="alert-label">Confidential intelligence</div>
+      HealthArc has been in discussions with Abbott and a major pharma group. Abbott is reportedly prepared to offer a data-sharing arrangement that would give HealthArc access to FreeStyle Libre data across 5+ million users. HealthArc's CEO has indicated a decision will be made within 4 months. If Abbott moves first, Dexcom loses both the partnership and the risk of a strengthened competitor.
+    </div>
+  </div>
+
+  <!-- ASSIGNMENT -->
+  <div id="assignment" class="section">
+    <div class="eyebrow">Your Assignment</div>
+    <div class="section-title">Two Simulations</div>
+    <div class="section-divider"></div>
+    <div class="sim-block">
+      <div class="sim-item">
+        <div class="sim-num">Simulation 01</div>
+        <div class="sim-title">Board of Directors — Strategic Direction</div>
+        <div class="sim-text">Present your strategic priorities for Dexcom over the next three years. The Board will challenge your thinking on the OTC transition, digital platform investment, manufacturing quality, and regulatory risk. You will need to demonstrate a clear point of view — and a willingness to make explicit trade-offs.</div>
+      </div>
+      <div class="sim-item">
+        <div class="sim-num">Simulation 02</div>
+        <div class="sim-title">HealthArc AI CEO — Partnership Negotiation</div>
+        <div class="sim-text">Explore a potential strategic partnership with HealthArc AI. Evaluate the strategic rationale, assess the data governance and IP implications, consider the FDA regulatory dimension, and define the conditions under which Dexcom would or would not move forward.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function toggleDrawer(){
+  var d=document.getElementById('drawer');
+  var h=document.getElementById('hamburger');
+  d.classList.toggle('open');
+  h.classList.toggle('open');
+}
+function show(id,el){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
+  el.classList.add('active');
+  // close drawer after nav
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  window.scrollTo(0,0);
+}
+function toggleAcc(header){
+  var body=header.nextElementSibling;
+  var arrow=header.querySelector('.acc-arrow');
+  var isOpen=body.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(function(b){b.classList.remove('open');});
+  document.querySelectorAll('.acc-arrow').forEach(function(a){a.classList.remove('open');});
+  if(!isOpen){body.classList.add('open');arrow.classList.add('open');}
+}
+</script>
+</body>
+</html>
